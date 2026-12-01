@@ -99,11 +99,12 @@ $('applyReceipt').onclick=()=>{
  const date=$('receiptDate').value.trim(),title=$('receiptTitle').value.trim();
  if(amount&&(!/^\d+$/.test(amount)||!Number.isSafeInteger(Number(amount))||Number(amount)<=0)){$('receiptStatus').textContent='مبلغ پیشنهادی معتبر نیست.';return;}
  if(date&&!globalThis.validJalaliDate(date)){$('receiptStatus').textContent='تاریخ شمسی پیشنهادی معتبر نیست.';return;}
- if(amount)$('entryAmount').value=amount;
+ if(amount){$('entryAmount').value=amount;$('entryAmount').dispatchEvent(new Event('input',{bubbles:true}));}
  if(date)$('entryDate').value=date;
  if(title)$('entryTitle').value=title;
  $('receiptStatus').textContent='فیلدها پر شدند؛ قبل از ذخیره حتماً بررسی کنید.';
 };
+
 
 
 
